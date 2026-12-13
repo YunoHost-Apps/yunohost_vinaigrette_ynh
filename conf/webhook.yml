@@ -42,28 +42,36 @@
               source: payload
               name: repository.html_url
 
-      # Ensure it's the `main` branch
-      - or:
+      # Ensure it's a completed build Workflow run
+      - and:
           - match:
               type: value
-              value: main
-              parameter:
-                source: payload
-                name: pull_request.head.ref
-          - match:
-              type: value
-              value: webhook
-              parameter:
-                source: payload
-                name: ref
-          - match:
-              type: value
-              value: schedule
+              value: workflow_run
               parameter:
                 source: header
                 name: X-Github-Event
 
+          - match:
+              type: value
+              value: completed
+              parameter:
+                source: payload
+                name: action
+
+          - match:
+              type: value
+              value: ".github/workflows/build.yml"
+              parameter:
+                source: payload
+                name: workflow.path
+
   execute-command: __INSTALL_DIR__/webhook
   pass-arguments-to-command:
     - source: payload
-      name: data.artifact_url
+      name: repository.html_url
+
+    - source: payload
+      name: workflow_run.event
+
+    - source: payload
+      name: workflow_run.head_commit.id
