@@ -63,7 +63,7 @@
                 source: header
                 name: X-Github-Event
 
-  execute-command: __INSTALL_DIR__/webhook.sh
+  execute-command: __INSTALL_DIR__/webhook
   pass-arguments-to-command:
     - source: payload
       name: data.artifact_url

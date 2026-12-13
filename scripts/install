@@ -12,8 +12,8 @@ _git_clone_or_pull "$install_dir/vinaigrette"
 chown -R "$app:$app" "$install_dir"
 
 ynh_config_add --template="webhook.yml" --destination="$install_dir/webhook.yml"
-ynh_config_add --template="webhook.sh" --destination="$install_dir/webhook.sh"
-chmod +x "$install_dir/webhook.sh"
+ynh_config_add --template="webhook.sh" --destination="$install_dir/webhook"
+chmod +x "$install_dir/webhook"
 
 #=================================================
 # INSTALL APP
