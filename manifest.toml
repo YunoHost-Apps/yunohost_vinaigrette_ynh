@@ -1,0 +1,62 @@
+#:schema https://raw.githubusercontent.com/YunoHost/apps/main/schemas/manifest.v2.schema.json
+
+packaging_format = 2
+
+id = "yunohost_vinaigrette"
+name = "Yunohost Vinaigrette"
+description.en = "Deploy packages built by Github CI"
+
+version = "1.0~ynh1"
+
+maintainers = ["salamandar"]
+
+[upstream]
+license = "AGPL-3.0"
+website = "https://yunohost.org"
+demo = "https://yunohost.org"
+code = "https://github.com/yunohost/vinaigrette"
+
+[integration]
+yunohost = ">= 13.0.0"
+helpers_version = "2.1"
+architectures = "all"
+multi_instance = true
+ldap = "not_relevant"
+sso = "not_relevant"
+
+disk = "50M"
+ram.build = "50M"
+ram.runtime = "50M"
+
+[install]
+    [install.domain]
+    type = "domain"
+
+    [install.path]
+    type = "path"
+    default = "/example"
+
+    [install.init_main_permission]
+    type = "group"
+    default = "visitors"
+
+    [install.github_webhook_secret]
+    ask.en = "The Github webhook secret"
+    type = "string"
+
+[resources]
+    [resources.system_user]
+
+    [resources.install_dir]
+
+    [resources.permissions]
+    main.url = "/"
+
+    [resources.ports]
+
+    [resources.apt]
+    packages = [
+        "webhook",
+        "python3-venv",
+        "curl",
+    ]

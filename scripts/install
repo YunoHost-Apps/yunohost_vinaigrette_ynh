@@ -1,0 +1,51 @@
+#!/bin/bash
+
+source _common.sh
+source /usr/share/yunohost/helpers
+
+#=================================================
+# DOWNLOAD, CHECK AND UNPACK SOURCE
+#=================================================
+ynh_script_progression "Setting up source files..."
+
+_git_clone_or_pull "$install_dir/vinaigrette"
+chown -R "$app:$app" "$install_dir"
+
+ynh_config_add --template="webhook.yml" --destination="$install_dir/webhook.yml"
+ynh_config_add --template="webhook.sh" --destination="$install_dir/webhook.sh"
+chmod +x "$install_dir/webhook.sh"
+
+#=================================================
+# INSTALL APP
+#=================================================
+ynh_script_progression "Installing app..."
+
+pushd "$install_dir" > /dev/null
+    _update_venv
+    ynh_exec_as_app "$install_dir/venv/bin/pip" install -e vinaigrette > /dev/null
+popd > /dev/null
+
+#=================================================
+# SYSTEM CONFIGURATION
+#=================================================
+ynh_script_progression "Adding system configurations related to $app..."
+
+ynh_config_add_nginx
+
+ynh_config_add_systemd --service="$app-webhook" --template="webhook.service"
+yunohost service add "$app" --description="$app update webhook" --log="/var/log/$app/$app-webhook.log"
+
+ynh_config_add_logrotate
+
+#=================================================
+# START SYSTEMD SERVICE
+#=================================================
+ynh_script_progression "Starting $app's systemd service..."
+
+# Start a systemd service
+ynh_systemctl --service="$app-webhook" --action="start"
+
+#=================================================
+# END OF SCRIPT
+#=================================================
+ynh_script_progression "Installation of $app completed"
