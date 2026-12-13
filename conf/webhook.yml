@@ -66,12 +66,5 @@
                 name: workflow.path
 
   execute-command: __INSTALL_DIR__/webhook
-  pass-arguments-to-command:
-    - source: payload
-      name: repository.html_url
-
-    - source: payload
-      name: workflow_run.event
-
-    - source: payload
-      name: workflow_run.head_commit.id
+  pass-file-to-command:
+    envname: GITHUB_WEBHOOK_CONTENT_FILE
