@@ -17,6 +17,7 @@ _git_clone_or_pull() {
     else
         ynh_exec_as_app git clone "$repo_url" "$repo_dir" --quiet
     fi
+    ynh_exec_as_app git -C "$repo_dir" checkout fpu-ci
     ynh_exec_as_app git -C "$repo_dir" pull --quiet
 }
 
